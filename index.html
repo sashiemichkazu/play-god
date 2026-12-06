@@ -14,6 +14,7 @@
   --black: #2a2a2a;
   --mid:   #888480;
   --line:  #DDD9D3;
+  --violet: #424B7A;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
@@ -709,9 +710,37 @@ footer {
   mix-blend-mode: multiply;
   margin-bottom: 0;
 }
+
+/* ===== TOP PAGE ONLY: WHITE x VIOLET (Marni-like) ===== */
+body.on-home nav { color: var(--violet); }
+body.on-home .nav-links { position: absolute; left: 50%; transform: translateX(-50%); }
+body.on-home .nav-links a, body.on-home .nav-links a:hover { color: var(--violet); }
+body.on-home footer { background: var(--bg); color: var(--violet); border-top: 1px solid var(--line); }
+body.on-home .footer-brand { color: var(--violet); }
+
+.mn-hero { display: block; cursor: pointer; width: 100%; height: calc(100vh - 6rem); min-height: 420px; overflow: hidden; }
+.mn-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.mn-hero-s { height: 52vh; min-height: 300px; margin-top: 7rem; }
+.mn-hero-s img { object-position: center 40%; }
+.mn-caption { text-align: center; color: var(--violet); padding: 2.6rem 1rem 0; }
+.mn-caption-s { padding-top: 1.8rem; }
+.mn-title { font-size: 1.15rem; letter-spacing: .3em; margin-bottom: 1.1rem; }
+.mn-links a { cursor: pointer; font-size: .95rem; letter-spacing: .14em; text-decoration: underline; text-underline-offset: .45em; text-decoration-thickness: 1px; }
+.mn-links a:hover { opacity: .6; }
+.mn-row { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 7rem; }
+.mn-row a { display: block; aspect-ratio: 3 / 4; overflow: hidden; cursor: pointer; }
+.mn-row img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s cubic-bezier(.2,.6,.2,1); }
+.mn-row a:hover img { transform: scale(1.04); }
+.on-home #page-home { padding-bottom: 7rem; }
+@media (max-width: 768px) {
+  body.on-home .nav-links { position: static; transform: none; }
+  .mn-hero { height: 70vh; }
+  .mn-row { grid-template-columns: repeat(2, 1fr); margin-top: 4rem; }
+  .mn-hero-s { margin-top: 4rem; height: 40vh; }
+}
 </style>
 </head>
-<body>
+<body class="on-home">
 
 <!-- NAV -->
 <nav>
@@ -727,50 +756,35 @@ footer {
      ============================================================ -->
 <div id="page-home" class="page active">
 
-  <!-- HERO -->
-  
+  <!-- 1. HERO：全幅の写真 -->
+  <a class="mn-hero" onclick="showPage('shop')">
+    <img src="images/img5.jpg" alt="PLAY GOD Apparel">
+  </a>
+  <div class="mn-caption">
+    <p class="mn-title">PLAY GOD APPAREL</p>
+    <p class="mn-links"><a onclick="showPage('shop')">Online Store</a></p>
+  </div>
 
-  <!-- APPAREL SPLIT -->
-  <section class="split" id="apparel-split">
-    <div class="split-img" onclick="showPage('shop')" style="cursor:pointer">
-      <img src="images/img2.jpg" alt="PLAY GOD Apparel">
-    </div>
-    <div class="split-body">
-      <img class="section-logo" src="images/img3.png" alt="PLAY GOD" onclick="showPage('shop')" style="cursor:pointer">
-
-      <div class="split-cta">
-        <span class="po-outer po-frame-black" onclick="showPage('shop')" style="cursor:pointer">
-          <span class="po-mid po-gap-cream">
-            <button class="po-btn po-dark">View Apparel</button>
-          </span>
-        </span>
-      </div>
-    </div>
+  <!-- 2. 縦長写真の横並び -->
+  <section class="mn-row">
+    <a onclick="showPage('shop')"><img src="images/img2.jpg" alt=""></a>
+    <a onclick="showPage('shop')"><img src="images/img8.jpg" alt=""></a>
+    <a onclick="showPage('shop')"><img src="images/img11.jpg" alt=""></a>
+    <a onclick="showPage('shop')"><img src="images/img6.jpg" alt=""></a>
   </section>
+  <div class="mn-caption mn-caption-s">
+    <p class="mn-links"><a onclick="showPage('shop')">View All</a></p>
+  </div>
 
-  <!-- HOTDOG SPLIT -->
-  <section class="split" id="hotdog">
-    <div class="split-body">
-      <img class="section-logo" src="images/img4hd.png" alt="PLAY GOD HOTDOG" onclick="showPage('hotdog')" style="cursor:pointer">
-      <div class="split-cta">
-        <span class="po-outer po-frame-verm" onclick="showPage('hotdog')" style="cursor:pointer">
-          <span class="po-mid po-gap-cream">
-            <button class="po-btn po-red">View Hot Dog</button>
-          </span>
-        </span>
-      </div>
-    </div>
-    <div class="split-img" onclick="showPage('hotdog')" style="cursor:pointer">
-      <img src="images/img4.jpg" alt="PLAY GOD HOTDOG">
-    </div>
-  </section>
+  <!-- 3. Hot Dog（サブ） -->
+  <a class="mn-hero mn-hero-s" onclick="showPage('hotdog')">
+    <img src="images/img4.jpg" alt="PLAY GOD Hot Dog">
+  </a>
+  <div class="mn-caption mn-caption-s">
+    <p class="mn-title">HOT DOG</p>
+    <p class="mn-links"><a onclick="showPage('hotdog')">Hot Dog Stand</a></p>
+  </div>
 
-  <!-- CTA -->
-  <section class="cta">
-    <img src="images/img3w.png" alt="PLAY GOD" style="width:min(180px,36vw);display:block;margin:0 auto">
-  </section>
-
-  
 </div>
 
 <!-- ============================================================
@@ -1123,6 +1137,7 @@ footer {
 function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
+  document.body.classList.toggle('on-home', name === 'home');
   window.scrollTo(0, 0);
 }
 // Shop slideshow
