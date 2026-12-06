@@ -1134,12 +1134,27 @@ body.on-home .footer-brand { color: var(--violet); }
 </div>
 
 <script>
-function showPage(name) {
+function renderPage(name) {
+  if (!document.getElementById('page-' + name)) name = 'home';
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
   document.body.classList.toggle('on-home', name === 'home');
   window.scrollTo(0, 0);
 }
+// URL（#apparel / #hotdog）とページ名の対応
+function pageFromHash() {
+  var h = location.hash.replace('#', '');
+  if (h === 'apparel') return 'shop';
+  if (h === 'hotdog') return 'hotdog';
+  return 'home';
+}
+function showPage(name) {
+  var h = name === 'shop' ? 'apparel' : (name === 'home' ? '' : name);
+  if (location.hash.replace('#', '') !== h) location.hash = h;   // 戻るボタンも効く
+  renderPage(name);
+}
+window.addEventListener('hashchange', function () { renderPage(pageFromHash()); });
+renderPage(pageFromHash());
 // Shop slideshow
 var _shopIdx = 0, _shopTimer = null;
 var _shopTotal = 3;
